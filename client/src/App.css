@@ -1,0 +1,289 @@
+/* App.css */
+@import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@400;500;700&display=swap');
+
+:root {
+  --scratch-orange: #ff7b26;
+  --scratch-blue: #304432;
+  --scratch-dark-blue: #304432;
+  --scratch-purple: #9966FF;
+  --scratch-header: #304432;
+  --scratch-header-dark: #304432;
+  --scratch-text: #575e75;
+  --scratch-background: #f9f9f9;
+  --left-panel-width: 480px;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: var(--scratch-text);
+  background-color: var(--scratch-background);
+}
+
+/* Main layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - 50px);
+  overflow: hidden;
+}
+
+.terminal-panel {
+  display: none;
+}
+
+.workspace-panel {
+  flex: 1;
+  background: var(--scratch-background);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header styling */
+.app-header {
+  height: 50px;
+  background-color: var(--scratch-header);
+  background-image: linear-gradient(to bottom, var(--scratch-header), var(--scratch-header-dark));
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 15px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.app-header button {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  color: white;
+  font-weight: bold;
+  padding: 0.5em 1em;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.app-header button:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+}
+
+.app-header .run-button {
+  background-color: #4CAF50;
+}
+
+.app-header .stop-button {
+  background-color: #f44336;
+}
+
+.app-logo {
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-right: 20px;
+}
+
+/* Console pane */
+.console-pane {
+  width: 100%;
+  height: 100%;
+  background: white;
+  text-align: center;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mascot {
+  position: relative;
+  width: 200px;
+  height: auto;
+  cursor: grab;
+  z-index: 1;
+}
+
+/* Terminal styling */
+.terminal-container {
+  width: 100%;
+  height: 100%;
+  background: white;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.xterm {
+  padding: 8px;
+  height: 100%;
+}
+
+.xterm-viewport,
+.xterm-screen {
+  height: 100% !important;
+}
+
+/* Speech bubble */
+.speech-bubble {
+  position: absolute;
+  background-color: white;
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid var(--scratch-header);
+  max-width: 200px;
+  word-wrap: break-word;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 10px 10px 0;
+  border-style: solid;
+  border-color: white transparent transparent;
+}
+
+/* Blockly workspace styling */
+.blockly-workspace {
+  width: 100%;
+  height: 100%;
+  background: white;
+}
+
+#blocklyDiv {
+  width: 100%;
+  height: 100%;
+}
+
+/* Block workspace styling */
+.blockly-workspace {
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+#blocklyDiv {
+  border-radius: 8px;
+  background-color: white !important;
+}
+
+/* Terminal styling */
+.terminal-pane {
+  background-color: #1e1e1e;
+  color: #fff;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 8px;
+}
+
+/* Split panes */
+.split > .gutter {
+  background-color: #f0f0f0;
+  background-repeat: no-repeat;
+  background-position: 50%;
+}
+
+.split > .gutter:hover {
+  background-color: var(--scratch-header);
+}
+
+.split-horizontal > .gutter {
+  cursor: col-resize;
+}
+
+.split-vertical > .gutter {
+  cursor: row-resize;
+}
+
+/* Make the Blockly UI consistent with Scratch */
+.blocklyWidgetDiv {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.blocklyToolboxDiv {
+  background-color: #f9f9f9 !important;
+  border-right: 1px solid #ddd !important;
+}
+
+.blocklyTreeRow {
+  margin: 6px 0 !important;
+  padding: 6px !important;
+  border-radius: 4px !important;
+}
+
+.blocklyTreeRowContentContainer {
+  display: flex !important;
+  align-items: center !important;
+  font-size: 0.9rem !important;
+}
+
+.blocklyTreeLabel {
+  font-family: 'Helvetica Neue', Arial, sans-serif !important;
+  font-size: 0.9rem !important;
+}
+
+/* Main content area */
+.workspace-container {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Console pane enhancements */
+.console-pane-header {
+  background-color: transparent;
+  padding: 0;
+  height: 0;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  text-align: left;
+  margin-bottom: 0;
+}
+
+/* Terminal improvements */
+.terminal-container {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #f9f9f9;
+}
+
+/* Fix for xterm cursor */
+.xterm-cursor-layer {
+  display: block !important;
+}
+
+/* Terminal header */
+.terminal-header {
+  background-color: var(--scratch-header);
+  background-image: linear-gradient(to bottom, var(--scratch-header), var(--scratch-header-dark));
+  color: white;
+  padding: 8px 12px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}

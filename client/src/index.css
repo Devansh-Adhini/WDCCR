@@ -1,0 +1,61 @@
+:root {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: #575e75;
+  background-color: #f9f9f9;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #4C97FF;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #3373CC;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  min-width: 320px;
+  min-height: 100vh;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+h1 {
+  font-size: 2.2em;
+  line-height: 1.1;
+  color: #575e75;
+}
+
+button {
+  border-radius: 4px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 0.9em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #f0f0f0;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+button:hover {
+  background-color: #e0e0e0;
+  border-color: #4C97FF;
+}
+button:focus,
+button:focus-visible {
+  outline: 2px solid #4C97FF;
+}
+
+/* No dark mode styles needed as Scratch is always light-themed */
