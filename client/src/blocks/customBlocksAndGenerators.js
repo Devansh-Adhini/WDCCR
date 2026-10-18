@@ -1,5 +1,5 @@
 // src/blocks/customBlocksAndGenerators.js
-import * as Blockly from "blockly/core";
+import * as Blockly from "blockly";
 import { javascriptGenerator } from "blockly/javascript";
 
 Blockly.Blocks["input_block"] = {

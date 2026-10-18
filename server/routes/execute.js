@@ -1,8 +1,8 @@
-const express = require("express");
+import express from "express";
 const router = express.Router();
 
 router.post("/", (req, res) => {
-    res.json({ message: "Execute API working!" });
+  res.json({ message: "Execute API working!" });
 });
 
-module.exports = router;
+export default router;

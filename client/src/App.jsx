@@ -9,6 +9,8 @@ import { loadWorkspace } from "./components/LoadWorkspace";
 import TerminalPane from "./components/TerminalPane";
 import ConsolePane from "./components/ConsolePane"; 
 import DraggableWindow from "./components/DraggableWindow";
+import AiAssistant from "./components/AiAssistant";
+import AiAssistantModal from "./components/AiAssistantModal";
 import "./App.css";
 
 function App() {
@@ -17,6 +19,7 @@ function App() {
   const [dockInfo, setDockInfo] = useState({ docked: false, edge: null, dockSize: {} });
   const [pendingInputCallback, setPendingInputCallback] = useState(null);
   const [mascotHandler, setMascotHandler] = useState(null);
+  const [isAiModalOpen, setIsAiModalOpen] = useState(false);
 
   const interpreterRef = useRef(null);
   const terminalPaneRef = useRef(null);
@@ -146,6 +149,7 @@ function App() {
         onStop={handleStop} 
         onSave={handleSave} 
         onLoad={handleLoad} 
+        onOpenAi={() => setIsAiModalOpen(true)}
       />
       <div className="main-content" style={{ position: "relative" }}>
         <div className="workspace-panel" style={workspaceStyle}>
@@ -184,6 +188,12 @@ function App() {
           />
         </DraggableWindow>
       </div>
+      <AiAssistant onOpenGenerator={() => setIsAiModalOpen(true)} />
+      <AiAssistantModal
+        isOpen={isAiModalOpen}
+        onClose={() => setIsAiModalOpen(false)}
+        workspace={window.blocklyWorkspace || Blockly.getMainWorkspace()}
+      />
     </div>
   );
   

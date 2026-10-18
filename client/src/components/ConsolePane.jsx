@@ -407,7 +407,7 @@ const ConsolePane = ({ onCommand }) => {
             backgroundPosition: `-${animation.frameIndex * frameWidth}px 0`,
             backgroundSize: `${currentSprite.width}px ${currentSprite.height}px`,
             cursor: "grab",
-            transform: `scaleX(${animation.turned ? -1 : 1}) rotate(${animation.rotation}deg)`,
+            transform: `scaleX(${animation.turned ? -1.1 : 1.1}) rotate(${animation.rotation}deg)`,
             transformOrigin: "center 75%",
             transition: animation.isFlipping || animation.degrees ? "none" : "transform 0.1s ease",
             ...(animation.type === ANIMATION_TYPES.SPEAK ? {
